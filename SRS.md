@@ -128,43 +128,88 @@ The release strategy will follow a blue-green deployment model, ensuring no down
 
 ### 7.1 Security
 
-1. Data encryption both at rest and in transit using AES-256.
-2. Role-based access control (RBAC) to restrict user permissions.
-3. Regular penetration testing to ensure system security.
-4. Detailed audit logs for all user activity.
-5. Multi-factor authentication required for all user accounts.
+- **Data Encryption**:  
+  All data must be encrypted at rest and in transit using AES-256 encryption. This ensures data privacy, even if it is intercepted or accessed improperly.
+
+- **Role-Based Access Control (RBAC)**:  
+  RBAC is implemented to ensure that only authorized users can access specific features and data. User permissions are assigned based on their role within the organization, preventing unauthorized actions.
+
+- **Regular Penetration Testing**:  
+  The system will undergo regular penetration tests performed by both internal and third-party security teams. These tests aim to identify vulnerabilities before they can be exploited by attackers.
+
+- **Audit Logs**:  
+  Detailed audit logs will record all user actions, including access and modifications to sensitive data. These logs will be securely stored and regularly reviewed for suspicious activity, ensuring accountability.
+
+- **Multi-Factor Authentication (MFA)**:  
+  All user accounts must use MFA to verify identity during login. This additional security layer will include using a mobile device or email-based code in addition to a password, greatly enhancing system security.
 
 ### 7.2 Availability and Reliability
 
-1. The system will maintain a 99.9% uptime, with scheduled maintenance periods during low-traffic hours.
-2. Real-time monitoring to detect and resolve issues proactively.
-3. Failover mechanisms in place to recover from unexpected outages.
-4. Automated database backups taken daily.
-5. High availability with load balancing to distribute traffic evenly.
+- **Uptime**:  
+  The system will maintain 99.9% uptime, with maintenance periods scheduled during low-traffic hours to minimize user impact. This ensures users have access to banking services almost all the time.
+
+- **Real-Time Monitoring**:  
+  Real-time monitoring systems will be deployed to detect anomalies and potential issues, allowing the team to proactively resolve them before they impact users. Tools such as Azure Monitor will be used for monitoring application health.
+
+- **Failover Mechanisms**:  
+  Failover mechanisms will be implemented to ensure continuity in case of unexpected outages. This includes automatic switchover to backup services, reducing downtime.
+
+- **Automated Backups**:  
+  Automated daily backups of databases will be scheduled to safeguard user data. Backup copies will be securely stored to ensure data availability in case of system failures.
+
+- **Load Balancing**:  
+  Load balancers will distribute incoming traffic across multiple servers, ensuring high availability and preventing a single server from becoming a point of failure.
 
 ### 7.3 Recoverability
 
-1. The system must recover from major incidents within 15 minutes.
-2. Full backups taken every 24 hours, with transaction logs stored in real-time.
-3. Disaster recovery plan includes failover to a secondary Azure region.
-4. Regular disaster recovery drills to test system resilience.
-5. Detailed post-incident analysis conducted for every failure.
+- **Incident Recovery**:  
+  The system must recover from major incidents within 15 minutes to ensure minimal service interruption. Automated processes will handle failover and data recovery to achieve this goal.
+
+- **Backups and Transaction Logs**:  
+  Full backups will be performed every 24 hours, while transaction logs will be captured in real-time. This allows restoration of data up to the point of failure.
+
+- **Disaster Recovery Plan**:  
+  The disaster recovery plan includes failover to a secondary Azure region in case of catastrophic failure. This redundancy ensures the availability of services even if the primary region becomes inaccessible.
+
+- **Disaster Recovery Drills**:  
+  Regular drills will be conducted to ensure disaster recovery plans are effective. These tests will simulate real-world failure scenarios to verify that all recovery steps function as expected.
+
+- **Post-Incident Analysis**:  
+  After every incident, a detailed post-incident analysis will be performed. The objective is to identify the root cause and make improvements to prevent future occurrences.
 
 ### 7.4 Business Continuity
 
-1. The system must continue providing essential banking services even during partial outages.
-2. High-availability architecture to avoid any single points of failure.
-3. The system supports rapid scaling to accommodate sudden traffic surges.
-4. Regular updates on system status and issues provided to users.
-5. Cloud infrastructure ensures that essential services remain operational even during major incidents.
+- **Essential Services During Outages**:  
+  The system must continue providing essential banking services during partial outages. Non-critical components can be paused, but core banking operations must remain available.
+
+- **High-Availability Architecture**:  
+  The system's architecture will feature high-availability design, avoiding any single points of failure. Key infrastructure components will be duplicated to ensure continuity.
+
+- **Scalability for Traffic Surges**:  
+  To accommodate sudden spikes in demand, the system supports rapid scaling. This could occur during events such as product launches or promotions.
+
+- **User Updates**:  
+  Users will receive regular updates on the system status and issues via email or web notifications. This transparency helps keep users informed during any interruptions.
+
+- **Cloud Infrastructure**:  
+  Using cloud infrastructure like Azure ensures that essential services remain operational even in the event of major incidents. Automated failover and load balancing ensure continuity.
 
 ### 7.5 Cost Management
 
-1. The cloud infrastructure must not exceed $50,000 in monthly costs.
-2. Unused virtual machines and databases must be decommissioned automatically.
-3. Autoscaling enabled to meet demand while reducing idle resource usage.
-4. Cloud resource costs are reviewed and optimized quarterly.
-5. Reserved instances used to reduce costs for predictable workloads.
+- **Monthly Budget Cap**:  
+  The cloud infrastructure's cost must not exceed $50,000 per month. This budget cap ensures the project's cost-effectiveness and helps avoid unexpected expenditures.
+
+- **Automatic Decommissioning**:  
+  Unused virtual machines and databases will be automatically decommissioned to minimize idle costs. Scheduled jobs will identify and remove unused resources regularly.
+
+- **Autoscaling for Efficiency**:  
+  Autoscaling will be implemented to dynamically adjust resources to meet demand. When the system's load reduces, the resources are scaled back to save costs, avoiding paying for underutilized infrastructure.
+
+- **Quarterly Cost Review**:  
+  Cloud resource usage and costs will be reviewed and optimized quarterly. Any unnecessary expenditures will be flagged, and new optimization opportunities will be explored.
+
+- **Reserved Instances**:  
+  When workloads are predictable, reserved instances will be used to reduce overall costs. Azure reserved instances provide significant discounts compared to on-demand instances for predictable resources.
 
 ## 8. Software Modelling
 
