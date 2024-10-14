@@ -49,6 +49,7 @@ The IE Bank system consists of the following components:
 - **User Acceptance Testing (UAT)**: Simulated production environment used to test before full deployment.
 
 ## 4. Infrastructure Architecture Design
+<img width="1161" alt="Screenshot 2024-10-14 at 19 24 14" src="https://github.com/user-attachments/assets/3e79eca0-301d-4a9e-94ac-eaea727f4ff1">
 
 The system is hosted entirely on Azure, with the following components:
 
