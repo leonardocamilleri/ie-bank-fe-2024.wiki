@@ -326,17 +326,73 @@ The release strategy will follow a blue-green deployment model, ensuring no down
 
 ### 9.1 Quality Plan
 
-- **Change Control**: All changes must be reviewed and approved by the project manager before deployment.
-- **Configuration Management**: GitHub is used for version control, ensuring that every change is tracked.
-- **Release Control**: Each release is tested in a staging environment before production deployment.
+- **Change Control**:  
+  All code changes must undergo a structured review process to ensure adherence to coding standards and functionality requirements. The project manager is responsible for final approval before deployment, with every significant change requiring peer review. Changes are documented, reviewed, and approved using GitHub pull requests to ensure that all updates to the system are traceable and auditable.
+
+- **Configuration Management**:  
+  GitHub serves as the version control system to manage changes across the source code, configurations, and deployment scripts. Git branches are utilized to distinguish between various development, testing, and production environments, reducing the risk of unintentional updates to production systems. Version tags are assigned for major releases, and detailed commit messages help in tracking the progress and history of changes effectively.
+
+- **Release Control**:  
+  Each release cycle follows a defined sequence, beginning with a thorough testing phase in the staging environment. Staging mirrors production and allows for real-world testing without affecting live users. Before deployment, the software undergoes functional testing, security testing, and end-to-end integration testing to minimize defects and ensure stability. A rollback plan is also created for every release to revert to a stable state in the event of a failure.
 
 ### 9.2 Test Plan
 
-- **Testing Approach**: Unit, integration, and performance tests will be conducted for each feature.
+- **Testing Approach**:  
+  The testing approach includes Unit Testing, Integration Testing, and Performance Testing for each feature developed in the system:
+
+  - **Unit Testing**:  
+    Individual functions and components are tested to verify that they work correctly in isolation.
+
+  - **Integration Testing**:  
+    Modules are combined and tested as a group to identify issues related to interaction between different system components.
+
+  - **Performance Testing**:  
+    The system's responsiveness and stability are evaluated under various workloads to ensure that performance targets are met.
+
 - **Tests to be Performed**:
-    1. Functional testing for account management and transactions.
-    2. Security testing for encryption and multi-factor authentication.
-    3. Load testing to ensure system scalability.
 
+  - **Functional Testing**:  
+    - Tests will be conducted to verify that the core functionalities, such as account management, fund transfers, and user registration, work as expected.
+    - Ensures compliance with functional requirements, checking all scenarios, including positive and negative paths.
 
+  - **Security Testing**:  
+    - Security testing includes testing the system's encryption for data at rest and in transit using AES-256.
+    - Multi-factor authentication (MFA) mechanisms will be tested to validate user access control.
+    - Penetration tests will be carried out to identify potential vulnerabilities.
 
+  - **Load Testing**:  
+    - Load testing will be carried out to assess the system's scalability and performance under expected and peak loads.
+    - Simulated scenarios will include concurrent logins, high-volume transactions, and data export activities to ensure the system can handle a significant number of users without degradation of performance.
+
+- **Testing Tools and Techniques**:
+
+  - **Unit Testing**:  
+    Jest is used for Vue components to ensure individual functionalities perform as intended.
+
+  - **Integration Testing**:  
+    Postman and Selenium are employed to simulate requests and validate end-to-end workflows, ensuring that various services in the application interact correctly.
+
+  - **Performance Testing**:  
+    Apache JMeter and Locust are used to stress test the server, database, and client components, ensuring that the system remains stable under high usage.
+
+- **Testing Environments**:
+
+  - **Local Development**:  
+    Developers perform unit tests on their local machines to validate the functionality before submitting changes.
+
+  - **Staging Environment**:  
+    Integration, performance, and security tests are conducted in a cloud-based environment mirroring the production setup. This allows the team to ensure that the software works in a controlled environment.
+
+  - **User Acceptance Testing (UAT)**:  
+    UAT is performed to validate that the system meets user needs and requirements. Users are involved in testing specific workflows and features, providing direct feedback on usability and performance.
+
+- **Defect Tracking and Resolution**:
+
+  - Defects found during testing are logged in an issue-tracking tool (e.g., GitHub Issues).
+  - Issues are assigned a severity level (e.g., critical, major, minor) and are triaged for resolution.
+  - Developers work on resolving high-priority defects first, ensuring that critical bugs are addressed before deployment.
+
+- **Test Coverage Requirements**:
+
+  - All code must be covered by unit tests with at least 85% code coverage.
+  - Integration tests should cover at least 90% of user workflows, while performance tests should cover 100% of core functionality under a full load.
