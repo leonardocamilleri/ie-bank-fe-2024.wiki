@@ -165,3 +165,6 @@ The release strategy will follow a blue-green deployment model, ensuring no down
     1. Functional testing for account management and transactions.
     2. Security testing for encryption and multi-factor authentication.
     3. Load testing to ensure system scalability.
+
+
+
