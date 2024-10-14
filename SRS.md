@@ -63,26 +63,66 @@ The release strategy will follow a blue-green deployment model, ensuring no down
 
 ## 6. Functional Requirements
 
-1. Users can create, update, and delete bank accounts.
-2. Secure login using multi-factor authentication.
-3. Users can view account balances in real time.
-4. Users can view transaction history.
-5. Users can initiate and complete transfers between accounts.
-6. Admins can manage user accounts and permissions.
-7. The system provides real-time notifications for all transactions.
-8. Users can set up and manage account alerts.
-9. The system supports multiple currencies and displays real-time currency exchange rates.
-10. Users can export transaction history to a PDF.
-11. The system integrates with third-party payment processors.
-12. Password recovery options for users.
-13. Users can update personal information (address, phone number, etc.).
-14. The system supports mobile devices and responsive design.
-15. Secure data encryption for all stored information.
-16. The system supports API access for third-party applications.
-17. Users can create, view, and manage financial reports.
-18. Error handling and notifications for failed transactions.
-19. Users can set spending limits on their accounts.
-20. Admins can monitor system health and generate performance reports.
+1. **Users can create, update, and delete bank accounts**:  
+   Users should be able to create new accounts, update account information, and delete accounts as needed. The process must be secure and validate user inputs to prevent errors or fraudulent activities.
+
+2. **Secure login using multi-factor authentication**:  
+   Users will authenticate with a username, password, and an additional authentication factor, such as an OTP (one-time password) sent via SMS or email, ensuring a high level of security.
+
+3. **Users can view account balances in real time**:  
+   Users should be able to see their current account balances updated in real time, reflecting all transactions without delays.
+
+4. **Users can view transaction history**:  
+   The system will allow users to access a detailed history of all their transactions, including timestamps, amounts, and transaction types, for any of their accounts.
+
+5. **Users can initiate and complete transfers between accounts**:  
+   Users should be able to transfer funds between their accounts within the bank or to other banks, ensuring a smooth and intuitive transfer process.
+
+6. **Admins can manage user accounts and permissions**:  
+   Admin users should have the capability to manage all aspects of user accounts, including resetting passwords, updating user details, and assigning roles or permissions.
+
+7. **The system provides real-time notifications for all transactions**:  
+   Users will receive instant notifications via email or SMS for every transaction conducted, enhancing security and user experience.
+
+8. **Users can set up and manage account alerts**:  
+   Users can configure custom alerts, such as balance thresholds or transaction limits, to receive notifications when certain conditions are met.
+
+9. **The system supports multiple currencies and displays real-time currency exchange rates**:  
+   Users can open accounts in different currencies, and the system will provide up-to-date exchange rates to assist with transactions involving currency conversion.
+
+10. **Users can export transaction history to a PDF**:  
+    Users should be able to export their transaction history in a user-friendly PDF format for record-keeping or accounting purposes.
+
+11. **The system integrates with third-party payment processors**:  
+    The system will integrate with third-party payment APIs to facilitate external payments, such as paying bills or transferring money to accounts in other financial institutions.
+
+12. **Password recovery options for users**:  
+    Users should have multiple options for recovering their passwords, such as answering security questions or receiving password reset links via email.
+
+13. **Users can update personal information (address, phone number, etc.)**:  
+    Users will be able to update their personal details directly from their profile settings, ensuring that the bank has up-to-date contact information.
+
+14. **The system supports mobile devices and responsive design**:  
+    The platform will be optimized for use on mobile devices and support responsive design to provide a good user experience across various screen sizes.
+
+15. **Secure data encryption for all stored information**:  
+    Data at rest and data in transit will be encrypted using modern encryption standards like AES-256 to ensure user information is protected from unauthorized access.
+
+16. **The system supports API access for third-party applications**:  
+    Secure APIs will be available for third-party applications to connect and interact with user accounts, providing opportunities for additional features and integrations.
+
+17. **Users can create, view, and manage financial reports**:  
+    Users will be able to generate custom financial reports based on their transactions, helping them track spending, manage budgets, and monitor account activity.
+
+18. **Error handling and notifications for failed transactions**:  
+    The system will notify users of any issues during transactions, providing appropriate error messages and logging the events for further investigation.
+
+19. **Users can set spending limits on their accounts**:  
+    Users will have the option to set daily or monthly spending limits on their accounts to help manage their finances and prevent excessive spending.
+
+20. **Admins can monitor system health and generate performance reports**:  
+    Admins will have access to tools for monitoring the system's performance, including metrics like response times and server loads, and generating reports to assess system health.
+
 
 ## 7. Non-Functional Requirements
 
