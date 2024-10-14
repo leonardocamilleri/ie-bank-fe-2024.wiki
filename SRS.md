@@ -215,26 +215,112 @@ The release strategy will follow a blue-green deployment model, ensuring no down
 
 ### 8.1 Use Case: Register User
 
-- **Summary**: Users must register an account with personal information.
+- **Summary**:  
+  Users must register an account with personal information to access the bank's digital services.
+
 - **Steps**:
-    1. Users submit their name, email, and password.
-    2. System verifies the information and stores it in the database.
-    3. Confirmation email is sent to the user.
+  1. **User Input**:  
+     Users submit their name, email, and password using the registration form available on the platform. They must also agree to the terms and conditions.
+
+  2. **Validation**:  
+     The system verifies the information provided by checking the format of the email, ensuring the password meets security requirements (minimum length, complexity, etc.), and checking for any existing accounts with the same email address.
+
+  3. **Database Storage**:  
+     Upon validation, the system securely stores the user's data, including encrypted passwords, in the user database.
+
+  4. **Email Confirmation**:  
+     A confirmation email is sent to the user with an activation link to verify their email address.
+
+  5. **Account Activation**:  
+     When the user clicks the activation link, their account status is updated to "Active" in the system, allowing them to access banking services.
+
+  6. **Error Handling**:  
+     If the user provides incorrect or incomplete data, the system displays appropriate error messages, prompting the user to correct the data.
 
 ### 8.2 Use Case: Transaction Processing
 
-- **Summary**: Users can transfer money between accounts.
+- **Summary**:  
+  Users can transfer money between accounts within the bank or to external accounts.
+
 - **Steps**:
-    1. User selects the source and destination accounts.
-    2. User enters the amount to be transferred.
-    3. System processes the transaction and updates both account balances.
+  1. **Account Selection**:  
+     The user selects the source account from which they wish to transfer funds and the destination account, which could be either within the bank or an external account.
+
+  2. **Input Transfer Details**:  
+     The user enters the amount to be transferred, and optionally adds notes or a reference to the transaction.
+
+  3. **Validation**:  
+     The system checks if the source account has sufficient balance, validates the transfer amount, and confirms that the destination account details are correct.
+
+  4. **Confirmation**:  
+     A summary of the transfer, including the source, destination, and amount, is shown to the user for confirmation. The user must confirm the transaction before proceeding.
+
+  5. **Processing Transaction**:  
+     Upon confirmation, the system processes the transaction by debiting the amount from the source account and crediting it to the destination account.
+
+  6. **Notification**:  
+     A notification (via email or SMS) is sent to the user indicating the success or failure of the transaction.
+
+  7. **Audit Logging**:  
+     All transactions are logged in the audit trail for compliance and tracking purposes.
+
+  8. **Error Handling**:  
+     If the transaction fails due to insufficient funds, network issues, or incorrect account details, the system will notify the user with specific error messages, and no changes will be made to the account balances.
 
 ### 8.3 Use Case: View Transaction History
 
-- **Summary**: Users can view their complete transaction history.
+- **Summary**:  
+  Users can view their complete transaction history for all their accounts.
+
 - **Steps**:
-    1. User selects an account.
-    2. System retrieves and displays the transactions from the database.
+  1. **Account Selection**:  
+     The user selects the account for which they wish to view the transaction history.
+
+  2. **Data Retrieval**:  
+     The system retrieves all transactions related to the selected account from the database, including deposits, withdrawals, transfers, and any fees or charges.
+
+  3. **Display Transactions**:  
+     The transactions are displayed in chronological order with relevant details such as date, amount, type (credit or debit), destination/source, and current balance.
+
+  4. **Filtering and Search**:  
+     Users have the option to filter transactions based on date range, transaction type, or amount, and can also search for specific transactions using keywords.
+
+  5. **Export Option**:  
+     Users can export the transaction history as a PDF or Excel file for their records or for printing.
+
+  6. **Error Handling**:  
+     If the system cannot retrieve the data (e.g., due to a network issue), an appropriate error message will be displayed, and the user will be prompted to try again later.
+
+  7. **Security Considerations**:  
+     The system ensures that only the owner of the account can view the transaction history by enforcing authentication and role-based access control.
+
+### 8.4 Use Case: Manage User Profile
+
+- **Summary**:  
+  Users can update their personal information, such as address, phone number, or email, through the banking platform.
+
+- **Steps**:
+  1. **User Authentication**:  
+     The user must log in using their credentials and pass multi-factor authentication to access profile management features.
+
+  2. **Access Profile Settings**:  
+     The user navigates to the "Profile Settings" page.
+
+  3. **Edit Information**:  
+     The user can update fields like phone number, email address, home address, and contact preferences.
+
+  4. **Validation**:  
+     The system validates the new information (e.g., email format, phone number length) to ensure data correctness.
+
+  5. **Save Changes**:  
+     Upon successful validation, the user confirms the changes, and the system updates the user profile in the database.
+
+  6. **Confirmation**:  
+     A confirmation message is displayed, and a notification email is sent to the user detailing the changes made.
+
+  7. **Error Handling**:  
+     If validation fails, an error message is displayed, indicating which fields need correction.
+
 
 ## 9. Software Quality Assurance (SQA) Requirements
 
