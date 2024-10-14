@@ -321,6 +321,12 @@ The release strategy will follow a blue-green deployment model, ensuring no down
   7. **Error Handling**:  
      If validation fails, an error message is displayed, indicating which fields need correction.
 
+## Entity-Relationship Diagram
+<img width="247" alt="Screenshot 2024-10-14 at 20 17 26" src="https://github.com/user-attachments/assets/9795826a-b1ba-43c4-bde0-d10a488b55a4">
+
+## Data Flow Diagram
+<img width="643" alt="Screenshot 2024-10-14 at 20 24 55" src="https://github.com/user-attachments/assets/96eef78d-3885-4a6a-88f9-e3a211b4c6bf">
+
 
 ## 9. Software Quality Assurance (SQA) Requirements
 
